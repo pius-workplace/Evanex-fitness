@@ -1,0 +1,17 @@
+{
+  "/images/cable-machine.webp": "/images/cable-machine.webp 2048w, /images/cable-machine-480.webp 480w, /images/cable-machine-960.webp 960w, /images/cable-machine-1440.webp 1440w",
+  "/images/community.webp": "/images/community.webp 960w, /images/community-480.webp 480w",
+  "/images/equipment-floor.webp": "/images/equipment-floor.webp 1600w, /images/equipment-floor-480.webp 480w, /images/equipment-floor-960.webp 960w, /images/equipment-floor-1440.webp 1440w",
+  "/images/group-class.webp": "/images/group-class.webp 1280w, /images/group-class-480.webp 480w, /images/group-class-960.webp 960w",
+  "/images/gym-detail.webp": "/images/gym-detail.webp 206w",
+  "/images/gym-exterior.webp": "/images/gym-exterior.webp 2048w, /images/gym-exterior-480.webp 480w, /images/gym-exterior-960.webp 960w, /images/gym-exterior-1440.webp 1440w",
+  "/images/gym-interior.webp": "/images/gym-interior.webp 2048w, /images/gym-interior-480.webp 480w, /images/gym-interior-960.webp 960w, /images/gym-interior-1440.webp 1440w",
+  "/images/hero-gym.webp": "/images/hero-gym.webp 2048w, /images/hero-gym-480.webp 480w, /images/hero-gym-960.webp 960w, /images/hero-gym-1440.webp 1440w",
+  "/images/logo.webp": "/images/logo.webp 1024w, /images/logo-480.webp 480w, /images/logo-960.webp 960w",
+  "/images/personal-training.webp": "/images/personal-training.webp 640w, /images/personal-training-480.webp 480w",
+  "/images/spin-bikes.webp": "/images/spin-bikes.webp 2048w, /images/spin-bikes-480.webp 480w, /images/spin-bikes-960.webp 960w, /images/spin-bikes-1440.webp 1440w",
+  "/images/stretch-class.webp": "/images/stretch-class.webp 1280w, /images/stretch-class-480.webp 480w, /images/stretch-class-960.webp 960w",
+  "/images/training-floor.webp": "/images/training-floor.webp 1422w, /images/training-floor-480.webp 480w, /images/training-floor-960.webp 960w",
+  "/images/treadmills.webp": "/images/treadmills.webp 600w, /images/treadmills-480.webp 480w",
+  "/images/weights.webp": "/images/weights.webp 2048w, /images/weights-480.webp 480w, /images/weights-960.webp 960w, /images/weights-1440.webp 1440w"
+}
