@@ -52,7 +52,7 @@ export function Hero() {
     if (paused || heroSlides.length < 2) return undefined;
     const timer = window.setInterval(
       () => setIndex((current) => (current + 1) % heroSlides.length),
-      SLIDE_DURATION
+      SLIDE_DURATION,
     );
     return () => window.clearInterval(timer);
   }, [paused]);
@@ -78,7 +78,8 @@ export function Hero() {
       onMouseLeave={() => setInteracting(false)}
       onFocusCapture={() => setInteracting(true)}
       onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false);
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setInteracting(false);
       }}
     >
       <div className="hero-slides" aria-hidden="true">
@@ -138,7 +139,10 @@ export function Hero() {
             </AnimatePresence>
           </div>
           <motion.div className="hero-actions" variants={fadeUp(reduce)}>
-            <WhatsAppLink className="btn btn-red" label="Chat with Evanex on WhatsApp">
+            <WhatsAppLink
+              className="btn btn-red"
+              label="Chat with Evanex on WhatsApp"
+            >
               Start your journey
             </WhatsAppLink>
             <Link className="text-link" to="/membership">
@@ -186,13 +190,18 @@ export function AboutSection({ withHeading = true }) {
         </Reveal>
         <div className="about-copy">
           {withHeading && (
-            <SectionHeading eyebrow="Welcome to Evanex" title="More than a " accent="workout." text="A place to move, grow and feel your best." />
+            <SectionHeading
+              eyebrow="Welcome to Evanex"
+              title="More than a "
+              accent="workout."
+              text="A place to move, grow and feel your best."
+            />
           )}
           <Reveal>
             <p className="body-copy">
-              At Evanex Fitness Centre, fitness is about more than the weights you
-              lift or the miles you cover. It is about building healthy habits,
-              finding your rhythm and making time for your wellbeing.
+              At Evanex Fitness Centre, fitness is about more than the weights
+              you lift or the miles you cover. It is about building healthy
+              habits, finding your rhythm and making time for your wellbeing.
             </p>
             <p className="body-copy">
               Whether you enjoy the energy of a group class or prefer a more
@@ -233,12 +242,22 @@ export function ServicesSection({ withHeading = true }) {
       <div className="page-wrap">
         {withHeading && (
           <div className="section-head-row">
-            <SectionHeading eyebrow="Find your flow" title="Train your " accent="way." text="Different goals. Different energy. One place to keep moving forward." />
+            <SectionHeading
+              eyebrow="Find your flow"
+              title="Train your "
+              accent="way."
+              text="Different goals. Different energy. One place to keep moving forward."
+            />
           </div>
         )}
         <div className="service-grid">
           {services.map((service, i) => (
-            <Reveal key={service.id} as="article" className="service-card" delay={Math.min(i * 0.07, 0.28)}>
+            <Reveal
+              key={service.id}
+              as="article"
+              className="service-card"
+              delay={Math.min(i * 0.07, 0.28)}
+            >
               <ResponsiveImage
                 src={service.image}
                 alt={service.imageAlt || `Evanex session: ${service.title}`}
@@ -252,7 +271,9 @@ export function ServicesSection({ withHeading = true }) {
                 <p>{service.text}</p>
                 <a
                   className="service-action"
-                  href={whatsappUrl(`Hello Evanex, I would like to enquire about ${service.title}.`)}
+                  href={whatsappUrl(
+                    `Hello Evanex, I would like to enquire about ${service.title}.`,
+                  )}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Enquire about ${service.title} on WhatsApp`}
@@ -297,7 +318,12 @@ export function FacilitiesSection({ withHeading = true }) {
       <div className="page-wrap">
         {withHeading && (
           <div className="section-head-row">
-            <SectionHeading eyebrow="Step inside" title="Space to " accent="get strong." text="Get familiar with the training environment at Evanex." />
+            <SectionHeading
+              eyebrow="Step inside"
+              title="Space to "
+              accent="get strong."
+              text="Get familiar with the training environment at Evanex."
+            />
             <Link className="under-link" to="/gallery">
               View the gallery
             </Link>
@@ -353,15 +379,25 @@ export function TrainingSection() {
             Your plan.
           </h2>
           <p>
-            Start where you are. Build consistency. Get support as you work towards
-            the goals that matter to you.
+            Start where you are. Build consistency. Get support as you work
+            towards the goals that matter to you.
           </p>
           <div className="training-points">
-            <span><Check size={17} aria-hidden="true" /> Individualised workouts</span>
-            <span><Check size={17} aria-hidden="true" /> Group fitness sessions</span>
-            <span><Check size={17} aria-hidden="true" /> A welcoming training community</span>
+            <span>
+              <Check size={17} aria-hidden="true" /> Individualised workouts
+            </span>
+            <span>
+              <Check size={17} aria-hidden="true" /> Group fitness sessions
+            </span>
+            <span>
+              <Check size={17} aria-hidden="true" /> A welcoming training
+              community
+            </span>
           </div>
-          <WhatsAppLink className="btn btn-red" label="Ask about training on WhatsApp">
+          <WhatsAppLink
+            className="btn btn-red"
+            label="Ask about training on WhatsApp"
+          >
             Ask about training
           </WhatsAppLink>
         </Reveal>
@@ -383,13 +419,21 @@ export function TimetableSection({ withHeading = true }) {
       <div className="page-wrap timetable-grid">
         <div>
           {withHeading && (
-            <SectionHeading eyebrow="Plan your week" title="Make time to " accent="move." text="From high-energy group sessions to individual workouts, find a routine that works for you." />
+            <SectionHeading
+              eyebrow="Plan your week"
+              title="Make time to "
+              accent="move."
+              text="From high-energy group sessions to individual workouts, find a routine that works for you."
+            />
           )}
           <Reveal className="timetable-note">
             <Clock3 size={22} aria-hidden="true" />
             <div>
               <b>Class times can change</b>
-              <span>Message the team for the latest weekly timetable before you visit.</span>
+              <span>
+                Message the team for the latest weekly timetable before you
+                visit.
+              </span>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -470,7 +514,10 @@ export function MembershipSection({ withHeading = true }) {
             <div>
               <span className="eyebrow">Current promotions</span>
               <h3>Good things are worth asking about.</h3>
-              <p>Ask us about the latest offers and any available membership promotions.</p>
+              <p>
+                Ask us about the latest offers and any available membership
+                promotions.
+              </p>
             </div>
             <WhatsAppLink
               className="btn btn-yellow"
@@ -515,7 +562,12 @@ export function OffersSection({ withHeading = true }) {
         )}
         <div className="offer-grid">
           {offerTopics.map((offer, i) => (
-            <Reveal as="article" className="offer-card" key={offer.title} delay={i * 0.08}>
+            <Reveal
+              as="article"
+              className="offer-card"
+              key={offer.title}
+              delay={i * 0.08}
+            >
               <h3>{offer.title}</h3>
               <p>{offer.text}</p>
               <WhatsAppLink
@@ -538,13 +590,21 @@ export function CommunitySection() {
     <section className="section community-section">
       <div className="page-wrap community-grid">
         <div>
-          <SectionHeading eyebrow="The Evanex community" title="Better, " accent="together." text="A little encouragement can make a big difference. Find your people, celebrate the small wins and keep showing up." />
+          <SectionHeading
+            eyebrow="The Evanex community"
+            title="Better, "
+            accent="together."
+            text="A little encouragement can make a big difference. Find your people, celebrate the small wins and keep showing up."
+          />
           <Reveal>
             <p className="body-copy">
-              Every fitness journey is personal. The energy we create together makes
-              the experience even better.
+              Every fitness journey is personal. The energy we create together
+              makes the experience even better.
             </p>
-            <WhatsAppLink className="under-link" label="Come train with Evanex on WhatsApp">
+            <WhatsAppLink
+              className="under-link"
+              label="Come train with Evanex on WhatsApp"
+            >
               Come train with us
             </WhatsAppLink>
           </Reveal>
@@ -563,15 +623,27 @@ export function CommunitySection() {
 
 function VideoTile({ video, onOpen }) {
   return (
-    <button type="button" className="gallery-tile video-tile" onClick={onOpen} aria-label={`View video: ${video.title}`}>
+    <button
+      type="button"
+      className="gallery-tile video-tile"
+      onClick={onOpen}
+      aria-label={`View video: ${video.title}`}
+    >
       {video.poster ? (
-        <ResponsiveImage src={video.poster} alt="" sizes="(max-width: 640px) 50vw, 25vw" className="gallery-image" />
+        <ResponsiveImage
+          src={video.poster}
+          alt=""
+          sizes="(max-width: 640px) 50vw, 25vw"
+          className="gallery-image"
+        />
       ) : (
         <span className="video-poster-fallback" aria-hidden="true">
           <Play size={28} />
         </span>
       )}
-      <span className="video-play" aria-hidden="true"><Play size={20} fill="currentColor" /></span>
+      <span className="video-play" aria-hidden="true">
+        <Play size={20} fill="currentColor" />
+      </span>
       <span className="gallery-caption">
         <b>{video.title}</b>
         <small>{video.platform || "Facebook"}</small>
@@ -600,7 +672,12 @@ function Lightbox({ items, index, onClose, onStep }) {
       exit={{ opacity: 0 }}
       onClick={onClose}
     >
-      <button type="button" className="lightbox-close" onClick={onClose} aria-label="Close gallery item">
+      <button
+        type="button"
+        className="lightbox-close"
+        onClick={onClose}
+        aria-label="Close gallery item"
+      >
         <X size={22} aria-hidden="true" />
       </button>
       {items.length > 1 && (
@@ -608,7 +685,10 @@ function Lightbox({ items, index, onClose, onStep }) {
           <button
             type="button"
             className="lightbox-nav previous"
-            onClick={(event) => { event.stopPropagation(); onStep(-1); }}
+            onClick={(event) => {
+              event.stopPropagation();
+              onStep(-1);
+            }}
             aria-label="Previous gallery item"
           >
             <ChevronLeft size={24} aria-hidden="true" />
@@ -616,7 +696,10 @@ function Lightbox({ items, index, onClose, onStep }) {
           <button
             type="button"
             className="lightbox-nav next"
-            onClick={(event) => { event.stopPropagation(); onStep(1); }}
+            onClick={(event) => {
+              event.stopPropagation();
+              onStep(1);
+            }}
             aria-label="Next gallery item"
           >
             <ChevronRight size={24} aria-hidden="true" />
@@ -647,9 +730,15 @@ function Lightbox({ items, index, onClose, onStep }) {
                 {item.poster ? (
                   <ResponsiveImage src={item.poster} alt="" sizes="100vw" />
                 ) : (
-                  <div className="video-poster-fallback"><Play size={44} aria-hidden="true" /></div>
+                  <div className="video-poster-fallback">
+                    <Play size={44} aria-hidden="true" />
+                  </div>
                 )}
-                <button type="button" className="btn btn-red" onClick={() => setPlayVideo(true)}>
+                <button
+                  type="button"
+                  className="btn btn-red"
+                  onClick={() => setPlayVideo(true)}
+                >
                   <Play size={18} aria-hidden="true" /> Play video
                 </button>
               </div>
@@ -665,7 +754,12 @@ function Lightbox({ items, index, onClose, onStep }) {
           </>
         ) : (
           <>
-            <ResponsiveImage src={item.src} alt={item.alt} sizes="100vw" className="lightbox-image" />
+            <ResponsiveImage
+              src={item.src}
+              alt={item.alt}
+              sizes="100vw"
+              className="lightbox-image"
+            />
             <p className="lightbox-details">{item.alt}</p>
           </>
         )}
@@ -697,8 +791,10 @@ export function GallerySection({ withHeading = true }) {
     if (activeIndex === null) return undefined;
     const onKeyDown = (event) => {
       if (event.key === "Escape") setActiveIndex(null);
-      if (event.key === "ArrowRight") setActiveIndex((i) => (i + 1) % items.length);
-      if (event.key === "ArrowLeft") setActiveIndex((i) => (i - 1 + items.length) % items.length);
+      if (event.key === "ArrowRight")
+        setActiveIndex((i) => (i + 1) % items.length);
+      if (event.key === "ArrowLeft")
+        setActiveIndex((i) => (i - 1 + items.length) % items.length);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -708,9 +804,18 @@ export function GallerySection({ withHeading = true }) {
     <section id="gallery" className="section gallery-section">
       <div className="page-wrap">
         {withHeading && (
-          <SectionHeading eyebrow="A look inside" title="The Evanex " accent="experience." text="A glimpse of the space, the sessions and the people who bring the energy." />
+          <SectionHeading
+            eyebrow="A look inside"
+            title="The Evanex "
+            accent="experience."
+            text="A glimpse of the space, the sessions and the people who bring the energy."
+          />
         )}
-        <div className="gallery-filters" role="group" aria-label="Filter gallery">
+        <div
+          className="gallery-filters"
+          role="group"
+          aria-label="Filter gallery"
+        >
           {galleryCategories.map((category) => (
             <button
               type="button"
@@ -734,9 +839,13 @@ export function GallerySection({ withHeading = true }) {
             transition={{ duration: reduce ? 0 : 0.3 }}
           >
             {items.length ? (
-              items.map((item, i) => (
+              items.map((item, i) =>
                 item.type === "video" ? (
-                  <VideoTile key={item.id} video={item} onOpen={() => setActiveIndex(i)} />
+                  <VideoTile
+                    key={item.id}
+                    video={item}
+                    onOpen={() => setActiveIndex(i)}
+                  />
                 ) : (
                   <button
                     type="button"
@@ -751,10 +860,12 @@ export function GallerySection({ withHeading = true }) {
                       sizes="(max-width: 640px) 50vw, (max-width: 1050px) 33vw, 25vw"
                       className="gallery-image"
                     />
-                    <span className="gallery-caption"><b>{item.label}</b></span>
+                    <span className="gallery-caption">
+                      <b>{item.label}</b>
+                    </span>
                   </button>
-                )
-              ))
+                ),
+              )
             ) : (
               <div className="gallery-empty">
                 <h3>
@@ -772,7 +883,9 @@ export function GallerySection({ withHeading = true }) {
                       : "Send us a photo from this category and we will add it to the gallery."}
                 </p>
                 {filter === "Instructors" ? (
-                  <Link className="under-link" to="/team">Meet the team page</Link>
+                  <Link className="under-link" to="/team">
+                    Meet the team page
+                  </Link>
                 ) : filter === "Videos" ? (
                   <WhatsAppLink
                     className="under-link"
@@ -802,7 +915,9 @@ export function GallerySection({ withHeading = true }) {
             items={items}
             index={activeIndex}
             onClose={() => setActiveIndex(null)}
-            onStep={(step) => setActiveIndex((i) => (i + step + items.length) % items.length)}
+            onStep={(step) =>
+              setActiveIndex((i) => (i + step + items.length) % items.length)
+            }
           />
         )}
       </AnimatePresence>
@@ -817,18 +932,34 @@ export function FAQSection({ withHeading = true }) {
       <div className="page-wrap faq-grid">
         <div>
           {withHeading && (
-            <SectionHeading eyebrow="Good to know" title="Got " accent="questions?" text="A few quick answers to help you get started." />
+            <SectionHeading
+              eyebrow="Good to know"
+              title="Got "
+              accent="questions?"
+              text="A few quick answers to help you get started."
+            />
           )}
           <Reveal>
-            <WhatsAppLink className="under-link" label="Ask Evanex a question on WhatsApp">
+            <WhatsAppLink
+              className="under-link"
+              label="Ask Evanex a question on WhatsApp"
+            >
               Ask us on WhatsApp
             </WhatsAppLink>
           </Reveal>
         </div>
         <div className="faq-list">
           {faqs.map((faq, i) => (
-            <Reveal className={`faq-item ${open === i ? "active" : ""}`} key={faq.q} delay={Math.min(i * 0.04, 0.2)}>
-              <button type="button" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
+            <Reveal
+              className={`faq-item ${open === i ? "active" : ""}`}
+              key={faq.q}
+              delay={Math.min(i * 0.04, 0.2)}
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(open === i ? -1 : i)}
+                aria-expanded={open === i}
+              >
                 <b>{faq.q}</b>
                 <ChevronDown size={20} aria-hidden="true" />
               </button>
@@ -861,8 +992,13 @@ export function ContactSection({ withHeading = true }) {
           {withHeading ? (
             <Reveal>
               <span className="eyebrow">Take the first step</span>
-              <h2>Let&apos;s get <em>moving.</em></h2>
-              <p>Ready to find your fitness rhythm? Talk to the Evanex team and plan your visit.</p>
+              <h2>
+                Let&apos;s get <em>moving.</em>
+              </h2>
+              <p>
+                Ready to find your fitness rhythm? Talk to the Evanex team and
+                plan your visit.
+              </p>
             </Reveal>
           ) : (
             <Reveal>
@@ -872,7 +1008,10 @@ export function ContactSection({ withHeading = true }) {
           )}
         </div>
         <Reveal delay={0.1}>
-          <WhatsAppLink className="contact-whatsapp" label="Chat with Evanex on WhatsApp">
+          <WhatsAppLink
+            className="contact-whatsapp"
+            label="Chat with Evanex on WhatsApp"
+          >
             Chat with us on WhatsApp
           </WhatsAppLink>
         </Reveal>
@@ -881,17 +1020,27 @@ export function ContactSection({ withHeading = true }) {
         <div className="page-wrap contact-info">
           <Reveal>
             <MapPin size={22} aria-hidden="true" />
-            <span><b>Find us</b>{site.location}</span>
-            <a href={site.mapUrl} target="_blank" rel="noreferrer">Get directions</a>
+            <span>
+              <b>Find us</b>
+              {site.location}
+            </span>
+            <a href={site.mapUrl} target="_blank" rel="noreferrer">
+              Get directions
+            </a>
           </Reveal>
           <Reveal delay={0.06}>
             <Phone size={22} aria-hidden="true" />
-            <span><b>Call the team</b>{site.phoneDisplay}</span>
+            <span>
+              <b>Call the team</b>
+              {site.phoneDisplay}
+            </span>
             <a href={telUrl}>Call now</a>
           </Reveal>
           <Reveal delay={0.12}>
             <Clock3 size={22} aria-hidden="true" />
-            <span><b>Visit us</b>Confirm today&apos;s opening hours</span>
+            <span>
+              <b>Visit us</b>Confirm today&apos;s opening hours
+            </span>
             <WhatsAppLink
               className="contact-inline"
               label="Check opening hours on WhatsApp"
