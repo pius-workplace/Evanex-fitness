@@ -9,7 +9,7 @@
   --crimson: #dc2626;
   --crimson-bright: #ef4444;
   --signal: #facc15;
-  --white: #f7f7f8;
+  --white: #ffffff;
   --muted: #c5c5cd;
   --muted-low: #8f8f99;
   --container: 1180px;
@@ -343,7 +343,6 @@ em {
 .training-content h2,
 .contact-top h2,
 .facility-caption h3,
-.offer-strip h3,
 .cta-inner h2,
 .testimonial-empty h2 {
   font-family: var(--display);
@@ -668,37 +667,32 @@ em {
   font-size: 31px;
   line-height: 1;
   text-transform: uppercase;
-  margin: 8px 40px 8px 0;
+  margin: 8px 0;
 }
 
 .service-content p {
   font-size: 14px;
   line-height: 1.6;
   color: #f0f0f2;
-  margin: 0 44px 0 0;
+  margin: 0;
 }
 
-.service-action {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  background: var(--crimson);
-  color: #fff;
-  border-radius: 50%;
-  transition: background 0.2s ease;
+.section-enquiry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+  padding: 22px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid var(--crimson);
+  background: var(--panel-2);
 }
 
-.service-action:hover {
-  background: var(--crimson-bright);
-}
-
-.service-action svg {
-  width: 19px;
-  height: 19px;
+.section-enquiry p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
 }
 
 /* Facilities */
@@ -831,85 +825,16 @@ em {
 
 /* Timetable */
 .timetable-section {
-  background: #f3f2ef;
-  color: #17171b;
+  background: var(--panel);
+  color: var(--white);
 }
 
 .timetable-section .section-heading p {
-  color: #4f4f57;
+  color: var(--muted);
 }
 
 .timetable-section .eyebrow {
-  color: #b91c1c;
-}
-
-.timetable-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(48px, 7vw, 90px);
-  align-items: center;
-}
-
-.timetable-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 18px 20px;
-  margin: 28px 0;
-  background: #e7e5e0;
-  border-left: 3px solid var(--crimson);
-}
-
-.timetable-note svg {
-  color: var(--crimson);
-  flex: none;
-}
-
-.timetable-note div {
-  display: grid;
-  gap: 4px;
-}
-
-.timetable-note b {
-  font-size: 15px;
-}
-
-.timetable-note span {
-  font-size: 14px;
-  color: #55555d;
-  line-height: 1.6;
-}
-
-.btn-outline {
-  color: #17171b;
-}
-
-.btn-outline:hover {
-  background: #17171b;
-  color: #fff;
-}
-
-.class-stack {
-  border-top: 1px solid #c9c7c2;
-}
-
-.class-row {
-  padding: 22px 0;
-  border-bottom: 1px solid #c9c7c2;
-}
-
-.class-row h3 {
-  font-family: var(--display);
-  font-size: 27px;
-  line-height: 1.05;
-  text-transform: uppercase;
-  margin: 0 0 4px;
-}
-
-.class-row p {
-  font-size: 13px;
-  color: #5d5d65;
-  margin: 0;
+  color: var(--signal);
 }
 
 /* Membership */
@@ -953,99 +878,6 @@ em {
 
 .membership-inner .section-heading h2 em {
   color: var(--signal);
-}
-
-.membership-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  max-width: 880px;
-  margin: auto;
-}
-
-.membership-card {
-  display: flex;
-  flex-direction: column;
-  padding: 32px;
-  background: rgba(25, 25, 31, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.membership-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(250, 204, 21, 0.5);
-}
-
-.membership-card.featured {
-  border-color: var(--crimson);
-  background: linear-gradient(140deg, #291618, #17171c);
-}
-
-.membership-card > svg {
-  color: var(--crimson);
-  margin-top: 22px;
-}
-
-.membership-card h3 {
-  font-family: var(--display);
-  font-size: 36px;
-  text-transform: uppercase;
-  margin: 12px 0 8px;
-  line-height: 1;
-}
-
-.membership-card p {
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--muted);
-  margin: 0 0 24px;
-}
-
-.membership-link {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: auto;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.membership-link .wa-icon {
-  color: var(--signal);
-}
-
-.offer-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  margin-top: 64px;
-  padding: 34px 40px;
-  background: var(--crimson);
-}
-
-.offer-strip .eyebrow {
-  color: #fff;
-}
-
-.offer-strip h3 {
-  font-size: clamp(34px, 4vw, 46px);
-  margin: 12px 0;
-}
-
-.offer-strip h3 em {
-  color: var(--signal);
-}
-
-.offer-strip p {
-  font-size: 15px;
-  color: #ffeaea;
-  margin: 0;
 }
 
 /* Offers page */
@@ -1623,6 +1455,28 @@ em {
   margin: 0 0 20px;
 }
 
+.trainer-notice {
+  margin-top: 36px;
+  padding: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid var(--crimson);
+  background: var(--panel-2);
+}
+
+.trainer-notice h2 {
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 14px 0;
+}
+
+.trainer-notice p {
+  margin: 0;
+  max-width: 640px;
+  color: var(--muted);
+}
+
 .team-help-section {
   background: var(--panel);
 }
@@ -2012,7 +1866,6 @@ em {
   }
 
   .about-grid,
-  .timetable-grid,
   .community-grid,
   .faq-grid {
     grid-template-columns: 1fr;
@@ -2039,13 +1892,6 @@ em {
   }
   .training-content {
     padding: 56px var(--gutter) 64px;
-  }
-  .membership-cards {
-    grid-template-columns: 1fr;
-  }
-  .offer-strip {
-    flex-direction: column;
-    align-items: flex-start;
   }
   .offer-grid {
     grid-template-columns: 1fr;
@@ -2165,11 +2011,10 @@ em {
     font-size: 58px;
   }
 
-  .membership-card {
-    padding: 26px;
-  }
-  .offer-strip {
-    padding: 28px 24px;
+  .section-enquiry {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
   }
   .contact-top h2 {
     font-size: 68px;

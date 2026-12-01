@@ -213,37 +213,9 @@ export const galleryPhotos = [
 // Embeds are only created after a visitor chooses to play a video.
 export const galleryVideos = [];
 
-// Do not add names, roles or quotes until Evanex has approved them.
-export const trainers = [
-  {
-    id: "trainer-1",
-    name: "Profile awaiting approval",
-    role: "Specialty to be confirmed",
-    bio: "An approved trainer profile will appear here once the team supplies a name, role, biography and portrait.",
-    image: null,
-  },
-  {
-    id: "trainer-2",
-    name: "Profile awaiting approval",
-    role: "Specialty to be confirmed",
-    bio: "An approved trainer profile will appear here once the team supplies a name, role, biography and portrait.",
-    image: null,
-  },
-  {
-    id: "trainer-3",
-    name: "Profile awaiting approval",
-    role: "Specialty to be confirmed",
-    bio: "An approved trainer profile will appear here once the team supplies a name, role, biography and portrait.",
-    image: null,
-  },
-  {
-    id: "trainer-4",
-    name: "Profile awaiting approval",
-    role: "Specialty to be confirmed",
-    bio: "An approved trainer profile will appear here once the team supplies a name, role, biography and portrait.",
-    image: null,
-  },
-];
+// Do not add names, roles or bios until Evanex has approved them.
+// Supplied trainer portraits remain in /images for future approved profiles.
+export const trainers = [];
 
 // Add only approved member quotes. Never publish invented reviews or ratings.
 export const testimonials = [
@@ -272,7 +244,7 @@ export const faqs = [
   },
   {
     q: "How much does membership cost?",
-    a: "Membership prices and package details can change. Contact Evanex directly for current individual, couples and group options.",
+    a: "Exact KSh rates for individual, couples, short-term and corporate packages are listed on the Membership page. Confirm current availability and package terms with Evanex before joining.",
   },
   {
     q: "How can I find the current class timetable?",

@@ -19,7 +19,12 @@ The app uses client-side routing, so the production host must serve `index.html`
 public/images/              Evanex photographs, logo and responsive WebP variants
 src/data/site.js            Business details, hero slides, gallery, services and placeholders
 src/data/imageVariants.json Generated responsive srcSet manifest
+src/lib/membership.ts       Supplied KSh packages, exact rates and category enquiry copy
+src/lib/timetable.ts        Day-row schedule placeholders, opening hours and notice
+src/lib/site.ts             Shared WhatsApp link builder for TS/TSX components
 src/components/             Shared UI, layout, header, footer and WhatsApp actions
+src/components/MembershipShowcase.tsx  Pricing-card membership display
+src/components/TimetableBoard.tsx      Day-row timetable display
 src/sections/HomeSections.jsx  Reusable page sections
 src/pages/Pages.jsx         All routes, including Team and Testimonials
 src/styles.css              Responsive visual system and typography scale
@@ -35,22 +40,25 @@ scripts/smoke-test.mjs      Playwright route, interaction and responsive checks
 
 - Near-black: `#09090b`
 - Crimson: `#dc2626` / `#ef4444`
-- White: `#f7f7f8`
-- Yellow accent: `#facc15`
+- White: `#ffffff`
+- Yellow accent: `#facc15` (used sparingly on recommended badges and enquiry actions)
 - Display type: Barlow Condensed
 - Body type: DM Sans
+
+WhatsApp actions are kept to one section/category action plus the persistent header and floating contact buttons. Service cards, membership cards and timetable rows do not carry individual WhatsApp buttons. Motion is non-blocking and disabled for visitors who prefer reduced motion.
 
 ## Before publishing
 
 1. Confirm the phone number in `src/data/site.js` (currently provisional: `+254 115 350 449`).
 2. Confirm exact location wording, opening hours and map pin.
-3. Add approved membership prices, current offers and expiry dates.
-4. Add the current class timetable and confirmed trainer names, roles, biographies and portraits.
-5. Add approved member testimonials and any approved video testimonials. No testimonials, names, ratings or success stories are invented.
-6. Add official Facebook and Instagram URLs in `src/data/site.js` when supplied.
-7. Add approved Facebook video or Reel URLs to `galleryVideos` in `src/data/site.js`, each with a poster you have permission to use. Embeds are created only after a visitor chooses to play.
-8. Add approved instructor portraits to the gallery `Instructors` category.
-9. Replace the supporting Unsplash yoga image with an Evanex-owned image when available. Supporting stock images are labelled as such and are never presented as Evanex members or facilities.
+3. Confirm the displayed KSh membership rates, current availability and package terms with Evanex.
+4. Add confirmed class times when available. The timetable intentionally uses confirmation placeholders rather than invented times or instructor names.
+5. Add approved trainer names, roles, biographies and portraits before publishing profiles. Supplied trainer portraits are retained in `public/images/` but are not shown as placeholder cards.
+6. Add approved member testimonials and any approved video testimonials. No testimonials, names, ratings or success stories are invented.
+7. Add official Facebook and Instagram URLs in `src/data/site.js` when supplied.
+8. Add approved Facebook video or Reel URLs to `galleryVideos` in `src/data/site.js`, each with a poster you have permission to use. Embeds are created only after a visitor chooses to play.
+9. Add approved instructor portraits to the gallery `Instructors` category.
+10. Replace the supporting Unsplash yoga image with an Evanex-owned image when available. Supporting stock images are labelled as such and are never presented as Evanex members or facilities.
 
 ## Image assets
 

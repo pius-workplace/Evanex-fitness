@@ -19,12 +19,13 @@ import {
   X,
 } from "lucide-react";
 import {
-  FaWhatsapp,
   ResponsiveImage,
   Reveal,
   SectionHeading,
   WhatsAppLink,
 } from "../components/ui";
+import { MembershipShowcase } from "../components/MembershipShowcase";
+import { TimetableBoard } from "../components/TimetableBoard";
 import variantSrcSet from "../data/imageVariants.json";
 import {
   faqs,
@@ -35,7 +36,6 @@ import {
   services,
   site,
   telUrl,
-  whatsappUrl,
 } from "../data/site";
 
 const SLIDE_DURATION = 6500;
@@ -269,20 +269,21 @@ export function ServicesSection({ withHeading = true }) {
                 <span className="service-tag">{service.tag}</span>
                 <h3>{service.title}</h3>
                 <p>{service.text}</p>
-                <a
-                  className="service-action"
-                  href={whatsappUrl(
-                    `Hello Evanex, I would like to enquire about ${service.title}.`,
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Enquire about ${service.title} on WhatsApp`}
-                >
-                  <FaWhatsapp aria-hidden="true" />
-                </a>
               </div>
             </Reveal>
           ))}
+        </div>
+
+        {/* One section-level enquiry action instead of a button on every card */}
+        <div className="section-enquiry">
+          <p>Not sure which session fits you? Ask the Evanex team.</p>
+          <WhatsAppLink
+            className="btn btn-red"
+            label="Enquire about Evanex services on WhatsApp"
+            message="Hello Evanex Fitness Centre, I would like to enquire about your training services and classes."
+          >
+            Enquire about services
+          </WhatsAppLink>
         </div>
       </div>
     </section>
@@ -406,62 +407,27 @@ export function TrainingSection() {
   );
 }
 
-const classItems = [
-  { title: "Aerobics & Step", sub: "Cardio · Group fitness" },
-  { title: "Zumba, KataBox & Tae Bo", sub: "Music · Movement · Energy" },
-  { title: "Body Toning & Tabata", sub: "Strength · Conditioning" },
-  { title: "Yoga & Circuits", sub: "Mobility · Full body" },
-];
-
 export function TimetableSection({ withHeading = true }) {
   return (
     <section id="timetable" className="section timetable-section">
-      <div className="page-wrap timetable-grid">
-        <div>
-          {withHeading && (
+      <div className="page-wrap">
+        {withHeading && (
+          <div className="section-head-row">
             <SectionHeading
               eyebrow="Plan your week"
               title="Make time to "
               accent="move."
-              text="From high-energy group sessions to individual workouts, find a routine that works for you."
+              text="Confirmed opening hours and a clear weekly structure. Session times are confirmed directly with Evanex."
             />
-          )}
-          <Reveal className="timetable-note">
-            <Clock3 size={22} aria-hidden="true" />
-            <div>
-              <b>Class times can change</b>
-              <span>
-                Message the team for the latest weekly timetable before you
-                visit.
-              </span>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <WhatsAppLink
-              className="btn btn-outline"
-              label="Get the current timetable on WhatsApp"
-              message="Hello Evanex, please send me the current weekly class timetable."
-            >
-              Get the current timetable
-            </WhatsAppLink>
-          </Reveal>
-        </div>
-        <div className="class-stack">
-          {classItems.map((item, i) => (
-            <Reveal className="class-row" key={item.title} delay={i * 0.06}>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.sub}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+          </div>
+        )}
+        <TimetableBoard />
       </div>
     </section>
   );
 }
 
-export function MembershipSection({ withHeading = true }) {
+export function MembershipSection({ withHeading = true, compactPreview = true }) {
   return (
     <section id="membership" className="section membership-section">
       <div className="membership-bg" aria-hidden="true" />
@@ -471,63 +437,11 @@ export function MembershipSection({ withHeading = true }) {
             eyebrow="Make it official"
             title="Your next chapter "
             accent="starts here."
-            text="Find a membership option that fits your routine. Ask the team for current rates and package details."
+            text="Explore clear KSh rates for individual, couples, short-term and corporate packages, then confirm details with the team."
             light
           />
         )}
-        <div className="membership-cards">
-          <Reveal as="article" className="membership-card">
-            <span className="membership-label">Solo</span>
-            <Dumbbell size={28} aria-hidden="true" />
-            <h3>Individual</h3>
-            <p>
-              Your own space to focus, build consistency and work towards your
-              personal fitness goals.
-            </p>
-            <WhatsAppLink
-              className="membership-link"
-              label="Enquire about individual membership on WhatsApp"
-              message="Hello Evanex, I would like to enquire about individual membership."
-            >
-              Enquire about individual
-            </WhatsAppLink>
-          </Reveal>
-          <Reveal as="article" className="membership-card featured" delay={0.1}>
-            <span className="membership-label">Together</span>
-            <Users size={28} aria-hidden="true" />
-            <h3>Couples</h3>
-            <p>
-              Make fitness part of your routine together and keep each other
-              motivated along the way.
-            </p>
-            <WhatsAppLink
-              className="membership-link"
-              label="Enquire about couples membership on WhatsApp"
-              message="Hello Evanex, I would like to enquire about couples membership."
-            >
-              Enquire about couples
-            </WhatsAppLink>
-          </Reveal>
-        </div>
-        {withHeading && (
-          <Reveal className="offer-strip" delay={0.15}>
-            <div>
-              <span className="eyebrow">Current promotions</span>
-              <h3>Good things are worth asking about.</h3>
-              <p>
-                Ask us about the latest offers and any available membership
-                promotions.
-              </p>
-            </div>
-            <WhatsAppLink
-              className="btn btn-yellow"
-              label="Ask about offers on WhatsApp"
-              message="Hello Evanex, I would like to ask about current offers."
-            >
-              Ask about offers
-            </WhatsAppLink>
-          </Reveal>
-        )}
+        <MembershipShowcase compactPreview={compactPreview} />
       </div>
     </section>
   );

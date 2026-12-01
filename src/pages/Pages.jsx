@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Play, Quote, UserRound } from "lucide-react";
+import { Play, Quote } from "lucide-react";
 import {
   CtaSection,
   PageHero,
@@ -21,7 +21,7 @@ import {
   TimetableSection,
   TrainingSection,
 } from "../sections/HomeSections";
-import { testimonials, trainers, whatsappUrl } from "../data/site";
+import { testimonials, whatsappUrl } from "../data/site";
 
 export function HomePage() {
   return (
@@ -108,7 +108,7 @@ export function TeamPage() {
         eyebrow="The people behind your progress"
         title="Guided by "
         accent="real people."
-        text="The Evanex team is here to support you. Approved trainer profiles will appear here as soon as the team supplies them."
+        text="The Evanex team is here to support you. Approved trainer profiles will appear here once the team supplies them."
       />
 
       <section className="section team-section">
@@ -116,43 +116,20 @@ export function TeamPage() {
           <Reveal className="editorial-intro">
             <p>
               Good coaching starts with knowing the people in your corner. This page
-              is prepared for names, roles, biographies and portraits supplied and
+              is ready for names, roles, biographies and portraits supplied and
               approved by Evanex. No profile is published until that information is
               confirmed.
             </p>
           </Reveal>
-          <div className="team-grid">
-            {trainers.map((trainer, i) => (
-              <Reveal as="article" className="trainer-card" key={trainer.id} delay={Math.min(i * 0.07, 0.28)}>
-                <div className="trainer-portrait">
-                  {trainer.image ? (
-                    <ResponsiveImage
-                      src={trainer.image}
-                      alt={`Portrait of ${trainer.name}`}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1050px) 50vw, 25vw"
-                    />
-                  ) : (
-                    <div className="portrait-placeholder">
-                      <UserRound size={42} aria-hidden="true" />
-                      <span>Approved portrait to be added</span>
-                    </div>
-                  )}
-                </div>
-                <div className="trainer-body">
-                  <h2>{trainer.name}</h2>
-                  <p className="trainer-role">{trainer.role}</p>
-                  <p className="trainer-bio">{trainer.bio}</p>
-                  <WhatsAppLink
-                    className="under-link"
-                    label="Ask Evanex about training on WhatsApp"
-                    message="Hello Evanex, I would like to ask about training with the team."
-                  >
-                    Enquire about training
-                  </WhatsAppLink>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal className="trainer-notice">
+            <span className="eyebrow">Team profiles</span>
+            <h2>Profiles will appear once approved.</h2>
+            <p>
+              Evanex has not yet supplied approved trainer names, roles, biographies
+              and portraits. Placeholder cards are not published; ask the team
+              directly about training support in the meantime.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -192,14 +169,14 @@ export function MembershipPage() {
         eyebrow="Make it official"
         title="Your next chapter "
         accent="starts here."
-        text="Ask the team about current membership options and find a routine that fits."
+        text="Compare exact KSh rates for individual, couples, short-term and corporate packages, then confirm details with the team."
       />
-      <MembershipSection withHeading={false} />
+      <MembershipSection withHeading={false} compactPreview={false} />
       <OffersSection withHeading={false} />
       <FAQSection withHeading={false} />
       <CtaSection
         title="Ready to join Evanex?"
-        text="Message us for current rates, package details and your first visit."
+        text="Confirm package availability, terms and your first visit with the team."
         buttonLabel="Enquire about membership"
         message="Hello Evanex, I would like to enquire about joining the gym."
       />
@@ -234,7 +211,7 @@ export function TimetablePage() {
         eyebrow="Plan your week"
         title="Make time to "
         accent="move."
-        text="Find the kind of session you enjoy, then confirm current times with the team."
+        text="See confirmed opening hours and the weekly session structure, then confirm exact times with the team."
       />
       <TimetableSection withHeading={false} />
       <FAQSection withHeading={false} />
