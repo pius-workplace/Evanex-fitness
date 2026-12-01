@@ -5,8 +5,8 @@ export const site = {
   name: "Evanex Fitness Centre",
   tagline: "Mind, Soul & Heart Wellness",
   location: "Naivas Utawala Mall, Utawala, Nairobi, Kenya",
-  phoneDisplay: "+254 115 350 449",
-  phoneDigits: "254115350449", // Provisional listing number — confirm before publishing.
+  phoneDisplay: "+254 712 861999",
+  phoneDigits: "254712861999",
   email: "", // Add the approved email address when supplied.
   instagram: "", // Add the official Instagram URL when supplied.
   facebook: "", // Add the official Facebook page URL when supplied.
@@ -213,9 +213,34 @@ export const galleryPhotos = [
 // Embeds are only created after a visitor chooses to play a video.
 export const galleryVideos = [];
 
-// Do not add names, roles or bios until Evanex has approved them.
-// Supplied trainer portraits remain in /images for future approved profiles.
-export const trainers = [];
+// Supplied trainer portraits are shown as a layout preview.
+// Add verified names, roles and biographies once Evanex approves them.
+export const trainers = [
+  {
+    id: "trainer-1",
+    name: "Evanex Team Member",
+    role: "Verified profile coming soon",
+    image: "/images/Trainer%201.png",
+  },
+  {
+    id: "trainer-2",
+    name: "Evanex Team Member",
+    role: "Verified profile coming soon",
+    image: "/images/Trainer%202.png",
+  },
+  {
+    id: "trainer-3",
+    name: "Evanex Team Member",
+    role: "Verified profile coming soon",
+    image: "/images/Trainer%203.png",
+  },
+  {
+    id: "trainer-4",
+    name: "Evanex Team Member",
+    role: "Verified profile coming soon",
+    image: "/images/Trainer%204.png",
+  },
+];
 
 // Add only approved member quotes. Never publish invented reviews or ratings.
 export const testimonials = [

@@ -49,12 +49,12 @@ WhatsApp actions are kept to one section/category action plus the persistent hea
 
 ## Before publishing
 
-1. Confirm the phone number in `src/data/site.js` (currently provisional: `+254 115 350 449`).
+1. Confirm the phone number in `src/data/site.js` (`+254 712 861999`) before publishing.
 2. Confirm exact location wording, opening hours and map pin.
 3. Confirm the displayed KSh membership rates, current availability and package terms with Evanex.
 4. Add confirmed class times when available. The timetable intentionally uses confirmation placeholders rather than invented times or instructor names.
-5. Add approved trainer names, roles, biographies and portraits before publishing profiles. Supplied trainer portraits are retained in `public/images/` but are not shown as placeholder cards.
-6. Add approved member testimonials and any approved video testimonials. No testimonials, names, ratings or success stories are invented.
+5. Add verified trainer names, roles and biographies. The supplied portraits are shown as a layout preview with a notice until those details are approved.
+6. Add verified member testimonials. The testimonials page currently shows neutral preview cards and does not invent quotes, names or results.
 7. Add official Facebook and Instagram URLs in `src/data/site.js` when supplied.
 8. Add approved Facebook video or Reel URLs to `galleryVideos` in `src/data/site.js`, each with a poster you have permission to use. Embeds are created only after a visitor chooses to play.
 9. Add approved instructor portraits to the gallery `Instructors` category.

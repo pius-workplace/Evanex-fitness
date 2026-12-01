@@ -21,7 +21,7 @@ import {
   TimetableSection,
   TrainingSection,
 } from "../sections/HomeSections";
-import { testimonials, whatsappUrl } from "../data/site";
+import { testimonials, trainers, whatsappUrl } from "../data/site";
 
 export function HomePage() {
   return (
@@ -108,28 +108,48 @@ export function TeamPage() {
         eyebrow="The people behind your progress"
         title="Guided by "
         accent="real people."
-        text="The Evanex team is here to support you. Approved trainer profiles will appear here once the team supplies them."
+        text="The Evanex team is here to support you. Verified team members and biographies will appear here as profiles are confirmed."
       />
 
       <section className="section team-section">
         <div className="page-wrap">
           <Reveal className="editorial-intro">
             <p>
-              Good coaching starts with knowing the people in your corner. This page
-              is ready for names, roles, biographies and portraits supplied and
-              approved by Evanex. No profile is published until that information is
-              confirmed.
+              Good coaching starts with knowing the people in your corner. The
+              portraits below show how the team section will look. Names, roles and
+              biographies will be added once Evanex verifies them.
             </p>
           </Reveal>
-          <Reveal className="trainer-notice">
+          <Reveal className="trainer-notice trainer-notice--compact">
             <span className="eyebrow">Team profiles</span>
-            <h2>Profiles will appear once approved.</h2>
+            <h2>Verified team members and biographies will appear here.</h2>
             <p>
-              Evanex has not yet supplied approved trainer names, roles, biographies
-              and portraits. Placeholder cards are not published; ask the team
-              directly about training support in the meantime.
+              These portraits are a layout preview. No names, roles or biographies
+              are published until they are confirmed by Evanex.
             </p>
           </Reveal>
+          <div className="team-grid">
+            {trainers.map((trainer, i) => (
+              <Reveal
+                as="article"
+                className="trainer-card"
+                key={trainer.id}
+                delay={Math.min(i * 0.07, 0.28)}
+              >
+                <div className="trainer-portrait">
+                  <ResponsiveImage
+                    src={trainer.image}
+                    alt={`${trainer.name} portrait`}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1050px) 50vw, 25vw"
+                  />
+                </div>
+                <div className="trainer-body">
+                  <h2>{trainer.name}</h2>
+                  <p className="trainer-role">{trainer.role}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -251,7 +271,7 @@ export function TestimonialsPage() {
         eyebrow="Real experiences"
         title="Stories from the "
         accent="community."
-        text="Member experiences will be published here only with approval."
+        text="Verified member experiences will be published here once approved. This preview shows the planned layout."
       />
 
       {testimonials.length > 0 ? (
@@ -302,24 +322,41 @@ export function TestimonialsPage() {
       ) : (
         <section className="section testimonials-section">
           <div className="page-wrap">
-            <Reveal className="testimonial-empty">
-              <span className="empty-icon"><Quote size={36} aria-hidden="true" /></span>
-              <h2>Real stories are coming soon.</h2>
+            <Reveal className="testimonial-notice">
+              <span className="eyebrow">Verified member stories</span>
+              <h2>Testimonials will appear here.</h2>
               <p>
-                We only publish member experiences that have been shared with us and
-                approved for this site. No reviews, names or results are invented.
+                Verified member testimonials, names and details will appear here
+                once approved. The cards below show the planned layout.
               </p>
-              <div className="empty-actions">
-                <WhatsAppLink
-                  className="btn btn-red"
-                  label="Share your Evanex experience on WhatsApp"
-                  message="Hello Evanex, I would like to share my experience with the community."
-                >
-                  Share your experience
-                </WhatsAppLink>
-                <Link className="text-link" to="/gallery">See the gallery</Link>
-              </div>
             </Reveal>
+            <div className="testimonial-grid">
+              {[1, 2, 3].map((item) => (
+                <Reveal
+                  as="figure"
+                  className="testimonial-card testimonial-preview-card"
+                  key={item}
+                  delay={item * 0.06}
+                >
+                  <Quote size={26} aria-hidden="true" />
+                  <blockquote>Verified member testimonial will appear here.</blockquote>
+                  <figcaption>
+                    <b>Member name</b>
+                    <span>Verified member · Evanex Fitness Centre</span>
+                  </figcaption>
+                </Reveal>
+              ))}
+            </div>
+            <div className="empty-actions testimonial-preview-actions">
+              <WhatsAppLink
+                className="btn btn-red"
+                label="Share your Evanex experience on WhatsApp"
+                message="Hello Evanex, I would like to share my experience with the community."
+              >
+                Share your experience
+              </WhatsAppLink>
+              <Link className="text-link" to="/gallery">See the gallery</Link>
+            </div>
           </div>
         </section>
       )}
