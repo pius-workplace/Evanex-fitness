@@ -108,7 +108,6 @@ export function TeamPage() {
         eyebrow="The people behind your progress"
         title="Guided by "
         accent="real people."
-        text="The Evanex team is here to support you. Verified team members and biographies will appear here as profiles are confirmed."
       />
 
       <section className="section team-section">
